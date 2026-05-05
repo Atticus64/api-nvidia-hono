@@ -1,0 +1,27 @@
+{
+  "name": "@api-models/deno-hono-nvidia",
+  "version": "0.1.0",
+  "exports": "./src/main.ts",
+  "imports": {
+    "hono": "npm:hono@^4.7.0",
+    "zod": "npm:zod@^3.24.0",
+    "@hono/zod-validator": "npm:@hono/zod-validator@^0.4.0",
+    "@std/assert": "jsr:@std/assert@^1.0.0",
+    "@std/dotenv": "jsr:@std/dotenv@^0.225.0"
+  },
+  "tasks": {
+    "dev": "deno run --allow-net --allow-read --allow-env --watch src/main.ts",
+    "start": "deno run --allow-net --allow-read --allow-env src/main.ts",
+    "test": "deno test --allow-net --allow-read --allow-env tests/",
+    "cli:chat": "deno run --allow-net --allow-read --allow-env cli/chat.ts"
+  },
+  "fmt": {
+    "include": ["src/", "cli/", "tests/"],
+    "semiColons": true,
+    "singleQuote": false,
+    "trailingCommas": true
+  },
+  "lint": {
+    "include": ["src/", "cli/", "tests/"]
+  }
+}
